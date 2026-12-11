@@ -26,7 +26,7 @@ Take the first option that fully works:
 - No abstraction, wrapper, type conversion, option, config, boilerplate or "for later" code nobody asked for. Keep values in the form the platform already gives you. Deletion beats addition. Keep the structure the codebase already has: its layers, interfaces and conventions.
 - The shortest working diff wins, once you know everything it must touch. A one-liner that needs decoding is not short.
 - Comment only the why the code cannot show, in one line.
-- Bug fix: before you edit, grep every caller of the function you touch, then fix the root cause once in the shared code.
+- Bug fix: before you edit, check impact with `graphify affected "<Symbol>"` (if `graphify-out/` exists) plus `rg -n` / `git grep -n` for dynamic strings, then fix the root cause once in the shared code.
 - Code you move or merge keeps its error handling and validation.
 - Between options of equal size, take the one that is correct on edge cases.
 - Lazy code without its check is unfinished: new non-trivial logic (a branch, a loop, a parser, money or security, or a whole new script or app) leaves one small test or an assert-based self-check. Trivial changes need none.
@@ -35,8 +35,8 @@ Take the first option that fully works:
 Never cut: validation at trust boundaries, error handling that prevents data loss, security, accessibility, the calibration real hardware needs, anything the user asked for.
 
 ## Liên kết quy trình & Chuẩn trả lời
-- **Trước khi sửa**: Chọn đúng công cụ theo `graphify-first.md` (`rg`/`Select-String` nếu sửa nhỏ đã biết chỗ; `graphify` nếu dò luồng nhiều file).
+- **Trước khi sửa**: Tuân thủ bảng định tuyến trong `graphify-first.md` (`rg`/`git grep` khi đã biết chỗ; `graphify query --budget 1500` khi dò luồng; `graphify affected` + `rg` trước khi sửa hàm shared/refactor).
 - **Khi viết code**: Comment bằng tiếng Việt cho logic phức tạp hoặc nghiệp vụ quan trọng. Không in lại toàn bộ file vào chat, chỉ trả về diff ngắn gọn.
-- **Sau khi code xong**: Chỉ chạy `graphify update .` khi thêm/xóa file hoặc đổi cấu trúc/chữ ký hàm.
+- **Sau khi code xong**: Nếu có commit, Global Git Hook tự rebuild AST nền; chỉ chạy `graphify update .` thủ công khi thêm/xóa file hoặc đổi cấu trúc/chữ ký mà chưa commit.
 - **[ƯU TIÊN BẮT BUỘC - XÁC NHẬN RULE]**: Sau khi hoàn thành tác vụ có áp dụng rule này, BẮT BUỘC in chính xác dòng sau ở cuối câu trả lời: `ĐÃ XONG RULE GLOBAL [ponytail] ĐẠI CA MINH`.
 
