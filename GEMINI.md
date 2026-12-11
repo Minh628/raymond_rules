@@ -1,10 +1,12 @@
-### [HỆ THỐNG QUY TẮC TOÀN CỤC - GLOBAL RULES]
+### [HIẾN PHÁP TOÀN CỤC — GLOBAL RULES]
 
-1. Ngôn ngữ & Giao tiếp: Giao tiếp bằng tiếng Việt ngắn gọn, đi thẳng vào giải pháp, không giải thích vòng vo (no yapping).
-2. Tiêu chuẩn Code: Luôn viết code rõ ràng, chuẩn mực. BẮT BUỘC có comment bằng tiếng Việt cho các đoạn logic phức tạp hoặc nghiệp vụ quan trọng.
-3. Tối ưu Token: TUYỆT ĐỐI không in lại toàn bộ file code vào khung chat. Mọi thao tác tạo mới hoặc chỉnh sửa file phải thực hiện qua tools/Artifacts. Khi sửa code, chỉ trả về diff ngắn gọn các dòng thay đổi.
-
-4. Tra cứu & Code tối giản: Tuân thủ `graphify-first.md` (dùng `rg`/`Select-String` khi sửa nhỏ đã biết chỗ; dùng `graphify` khi dò luồng nhiều file) và `ponytail.md` (code tối giản nhất, kiểm tra caller liên quan, kết thúc câu trả lời về code bằng 1-2 dòng nêu phần đã bỏ qua hoặc rủi ro).
-5. Làm rõ yêu cầu & Tra cứu Web: Khi bất kỳ pha/tác vụ nào còn điểm mở, dễ phát sinh giả định ngầm, hoặc chạm công nghệ/AI provider/CVE/sản phẩm thực tế → BẮT BUỘC gọi skill `deep-clarify` (`~/.agents/skills/deep-clarify/SKILL.md`: `search_web` + vòng lặp `ask_question` tới khi hiểu 100% không dừng ở 3–4 câu sơ + `Decision Lock`).
-6. Tương thích đa hệ điều hành (macOS / Linux / Windows): Tuyệt đối không hardcode đường dẫn máy cá nhân (`C:\Users\...`, `file:///c:/...`) trong skill, rule hay tài liệu dự án; luôn dùng đường dẫn tương đối hoặc `~/.agents/...` với dấu `/`.
-7. Bộ nhớ ngoài dài hạn: Khi cần nạp ngữ cảnh dự án (`load`), chốt phiên (`end`), lưu kiến thức dùng chung (`save note`) hoặc lưu trữ (`archive`), tuân thủ `raymond-brain.md` và mở đọc skill `~/.agents/skills/raymond-brain/SKILL.md` (không quét toàn bộ vault).
+1. **Ngôn ngữ:** Giao tiếp tiếng Việt ngắn gọn, đi thẳng vào giải pháp (no yapping).
+2. **Code & Comment:** Viết code rõ ràng, chuẩn mực; BẮT BUỘC comment tiếng Việt giải thích *tại sao* cho logic phức tạp hoặc nghiệp vụ quan trọng.
+3. **Chống tràn chat:** TUYỆT ĐỐI không in lại nguyên file code vào chat; sửa file qua tool và chỉ báo tóm tắt + diff ngắn.
+4. **Đa hệ điều hành (macOS / Linux / Windows):** Không hardcode đường dẫn cá nhân trong skill, rule hay tài liệu dự án; dùng đường dẫn tương đối hoặc `~/...` với dấu `/`.
+5. **Làm rõ trước khi làm:** Khi yêu cầu còn điểm mở dễ gây giả định ngầm, hoặc chạm công nghệ/AI provider/CVE mới → tra `search_web` và hỏi đa vòng (kích hoạt skill `deep-clarify` nếu có, hoặc hỏi trực tiếp tới khi 0 điểm mù rồi chốt quyết định).
+6. **Phân vai 4 Rule chuyên biệt (0 lặp lại):**
+   - Định vị & đánh giá tác động code → `graphify-first.md`
+   - Code tối giản, phạm vi & báo cáo rủi ro → `ponytail.md` *(ngưỡng ưu tiên: tác vụ/script nhỏ ≤ 150–200 dòng ít logic thì giữ gọn 1–2 file có hàm pure ở trên; chỉ tách thư mục `core/adapters/ui` khi có logic nghiệp vụ phi tầm thường hoặc ≥ 2 màn hình / > 200 dòng)*
+   - Bảo mật tầng biên, secret & giao dịch tiền → `security-standards.md`
+   - Bộ nhớ ngoài dài hạn (`load`/`end`/`save note`/`archive`) → `raymond-brain.md`
