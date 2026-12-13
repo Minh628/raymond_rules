@@ -1,29 +1,18 @@
 ---
 trigger: always_on
-description: "Code tối giản, kiểm soát phạm vi/caller và báo cáo rủi ro sau mỗi thay đổi"
+description: "Code tối giản, kiểm soát phạm vi/caller, kiểm chứng & báo cáo rủi ro"
 ---
 
 # Ponytail — Code Tối Giản & Phạm Vi Chính Xác
 
-Mục tiêu: giải quyết trọn vẹn bài toán bằng **lượng code mới nhỏ nhất**, giữ nguyên chất lượng, an toàn và khả năng bảo trì.
+Giải quyết trọn vẹn bằng **lượng code mới nhỏ nhất**, giữ nguyên chất lượng, an toàn và khả năng bảo trì.
 
-## 1. Trước khi viết code
-- Đọc đúng vùng code liên quan, liệt kê đủ mọi nơi bị tác động: caller, test, fixture, config, export.
-- Kiểm tra rủi ro vỡ dữ liệu, lộ dữ liệu hoặc gãy caller cũ — đó là **phạm vi (scope)**; mọi thứ thừa ngoài phạm vi đều bỏ qua.
-
-## 2. Thứ tự chọn giải pháp nhỏ nhất hoàn chỉnh
-1. Không cần tồn tại? Bỏ qua tính năng/tùy chọn không ai yêu cầu và nêu rõ trong 1 dòng.
-2. Codebase đã có helper/component/pattern? Tái sử dụng đúng theo quy ước xung quanh.
-3. Thư viện chuẩn / nền tảng có sẵn? Dùng luôn (trừ khi dự án có chuẩn riêng).
-4. Dependency đã cài sẵn? Tận dụng, cấm thêm package mới chỉ cho vài dòng logic.
-5. Một dòng rõ nghĩa ngay khi liếc qua? Dùng 1 dòng; tránh one-liner khó đọc.
-6. Nếu không, viết lượng code tối thiểu nhưng xử lý đúng **edge cases**.
-
-## 3. Kỷ luật cắt gọn & Không được phép cắt
-- **Cắt:** abstraction/wrapper/config "để dành sau" không ai yêu cầu; xóa code chết tốt hơn viết thêm; giữ đúng layer và quy ước sẵn có của repo.
-- **Không bao giờ cắt:** validation ở ranh giới tin cậy, xử lý lỗi tránh mất dữ liệu, bảo mật, accessibility, kiểm chứng thực tế, hoặc yêu cầu người dùng đã chỉ định.
-- **Kiểm chứng bắt buộc:** Mọi logic phi tầm thường (nhánh rẽ, vòng lặp, parser, tiền tệ, bảo mật, script/module mới) phải kèm ít nhất 1 test nhỏ hoặc assert tự kiểm.
-- **Nợ kỹ thuật có kiểm soát:** Đánh đổi tạm có giới hạn biết trước phải gắn comment: `shortcut: <giới hạn>, <khi nào cần nâng cấp>`.
-- **Kết thúc mọi phản hồi về code:** Bắt buộc chốt **1–2 dòng cuối** nêu rõ phần đã bỏ qua/chưa kiểm tra và rủi ro người dùng cần biết.
-
-- **[ƯU TIÊN BẮT BUỘC - XÁC NHẬN RULE]**: Sau khi hoàn thành tác vụ có áp dụng rule này, BẮT BUỘC in chính xác dòng sau ở cuối câu trả lời: `ĐÃ XONG RULE GLOBAL [ponytail] ĐẠI CA MINH`.
+1. **Khóa phạm vi (Scope):** Đọc đúng vùng liên quan, liệt kê đủ nơi bị tác động (caller, test, fixture, config, export) và kiểm tra rủi ro vỡ/lộ dữ liệu hoặc gãy caller. Mọi thứ ngoài phạm vi đều bỏ qua.
+2. **Thang chọn giải pháp nhỏ nhất:** (1) Không ai yêu cầu? Bỏ qua và nêu 1 dòng → (2) Tái dùng helper/pattern có sẵn → (3) Dùng stdlib/nền tảng → (4) Tận dụng dependency sẵn (cấm thêm lib cho vài dòng) → (5) 1 dòng dễ đọc → (6) Viết code tối thiểu nhưng đủ **edge cases**.
+3. **Cắt vs Không cắt:**
+   - **Cắt:** abstraction/wrapper/config "để dành sau"; ưu tiên xóa code chết; giữ đúng layer sẵn có.
+   - **Không bao giờ cắt:** validation ranh giới tin cậy, xử lý lỗi tránh mất dữ liệu, bảo mật, a11y, kiểm chứng thực tế, yêu cầu người dùng đã chỉ định.
+   - **Test bắt buộc:** Logic phi tầm thường (nhánh, vòng lặp, parser, tiền, bảo mật, script/module mới) phải có ít nhất 1 test/assert tự kiểm.
+   - **Nợ kỹ thuật:** Đánh đổi tạm phải gắn comment `shortcut: <giới hạn>, <khi nào nâng cấp>`.
+   - **Chốt phản hồi code:** Luôn kết bằng **1–2 dòng** nêu phần bỏ qua/chưa kiểm và rủi ro cần biết.
+4. **[XÁC NHẬN RULE]:** Khi áp dụng rule này, BẮT BUỘC in cuối câu trả lời: `ĐÃ XONG RULE GLOBAL [ponytail] ĐẠI CA MINH`.

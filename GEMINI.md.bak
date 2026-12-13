@@ -1,0 +1,12 @@
+### [HIẾN PHÁP TOÀN CỤC — GLOBAL RULES]
+
+1. **Ngôn ngữ:** Tiếng Việt ngắn gọn, đi thẳng giải pháp (no yapping).
+2. **Code & Comment:** Code rõ, chuẩn mực; BẮT BUỘC comment tiếng Việt giải thích *tại sao* cho logic phức tạp/nghiệp vụ lõi.
+3. **Chống tràn chat:** Cấm in nguyên file code vào chat; sửa qua tool, chỉ báo tóm tắt + diff ngắn.
+4. **Đa OS (Win/Mac/Linux):** Cấm hardcode đường dẫn cá nhân; dùng đường dẫn tương đối hoặc `~/...` với dấu `/`.
+5. **Làm rõ trước khi làm:** Còn điểm mở dễ giả định ngầm hoặc chạm công nghệ/AI/CVE mới → ưu tiên gọi skill `/deep-clarify` (nếu có); nếu không có thì tự `search_web` + hỏi đa vòng bằng `ask_question` tới khi 0 điểm mù rồi chốt quyết định.
+6. **Phân vai 4 Rule (0 lặp):**
+   - Định vị & tác động code → `graphify-first.md`
+   - Code tối giản, phạm vi & rủi ro → `ponytail.md` *(≤ 150–200 dòng ít logic giữ gọn 1–2 file có hàm pure ở trên; lớn hơn / ≥ 2 màn tách `core/adapters/ui`)*
+   - Bảo mật biên, secret & giao dịch tiền → `security-standards.md`
+   - Bộ nhớ ngoài (`load`/`checkpoint`/`end`/`save note`/`archive`) → `raymond-brain.md`
