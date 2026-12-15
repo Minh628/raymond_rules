@@ -5,7 +5,7 @@ description: "Định tuyến tra cứu 3 tầng (L1.5 / Graphify AST 0-token / 
 
 # Graphify-First — Định Vị & Tác Động Code
 
-1. **Tìm text đa OS:** `rg -n` → `git grep -n` → `Select-String` (bỏ `node_modules`, `.git`, `graphify-out`, `bin`, `obj`). Chỉ đọc lát cắt `<= 150 dòng`; cấm đọc cả file dài khi không cần.
+1. **Tìm text đa OS:** Trong git repo ưu tiên `git grep -n` (nhanh, tự theo `.gitignore`); ngoài git repo dùng `rg -n "<pattern>" .` (BẮT BUỘC truyền `.` hoặc `<path>` để tránh `rg` treo chờ stdin trên Windows) → `Select-String` (bỏ `node_modules`, `.git`, `graphify-out`, `bin`, `obj`). Chỉ đọc lát cắt `<= 150 dòng`; cấm đọc cả file dài khi không cần.
 2. **Định tuyến 3 tầng:**
    - **Đã rõ file/hàm (hoặc có ở `L1.5`):** Đi thẳng `rg -n` → đọc `<= 150 dòng` (không chạy `graphify query`).
    - **Dò luồng nhiều file (repo `>= 15` file code):** Chưa có `graphify-out/` → `graphify update .` (AST 0-token); tra bằng `graphify query "<câu hỏi>" --budget 1500` / `path` / `explain` / `GRAPH_REPORT.md`. **CẤM** đọc `graphify-out/graph.json`.
